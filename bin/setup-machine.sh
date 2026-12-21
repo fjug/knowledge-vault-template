@@ -4,7 +4,8 @@
 #
 # Sets the per-machine git config that is never pushed (the SSH key for
 # sessions without an ssh-agent, and the hooks path), makes the scripts
-# executable, and creates the ignored private/ area. Safe to re-run.
+# executable, makes pulls merge rather than rebase, and creates the ignored
+# private/ area. Safe to re-run.
 # See AGENTS.md section 6 ("Setting up on a new machine").
 
 set -eu
@@ -61,6 +62,11 @@ echo "3. Scripts executable"
 # 4. The ignored private area.
 mkdir -p private/people
 echo "4. private/people/ ready (git-ignored)"
+
+# 5. Pulls merge, never rebase. A global pull.rebase=true would turn every
+#    plain 'git pull' into a rebase that can strand the clone mid-conflict.
+git config pull.rebase false
+echo "5. Pulls merge (pull.rebase false)"
 
 echo
 echo "Done. Check the vault with: sh bin/vault-doctor.sh"

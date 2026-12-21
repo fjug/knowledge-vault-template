@@ -94,6 +94,7 @@ sources:
 substrate: ~/Documents/Claude/Projects/<name>/   # project notes only. Where the evidence lives.
 relation: [collaborator, influence]              # person notes only. See index.md.
 aliases: [Curie]                                 # person notes only. Other names notes use for them.
+direction: submitted                             # paper notes only: submitted | reviewing. See "Peer review".
 revisit: 2027-03-01, when the partner's terms arrive # optional. A date, then what would make this note wrong.
 ---
 ```
@@ -110,6 +111,7 @@ short form a colleague goes by. Never a nickname they have not used themselves.
 
 **`type` vocabulary** (extend deliberately, and register additions in `index.md`):
 `project`, `topic`, `person`, `org`, `decision`, `protocol`, `source`, `session`.
+A paper note is a `project`; `direction` says which way it runs.
 
 **`sensitivity` is not decorative.** A vault like this soon holds grant drafts,
 salary and budget discussions, personnel matters, negotiations, and private
@@ -245,6 +247,11 @@ uncommitted edits in ways that are hard to reason about afterwards. Once the
 change is committed, the merge happens between two clean commits and git can do
 its job properly.
 
+`git pull` must merge, never rebase: `bin/setup-machine.sh` sets
+`pull.rebase false` in the vault's own config, because a global
+`pull.rebase = true` turns every plain pull into a rebase, and a rebase that
+stops on a conflict leaves the clone stranded mid-rebase until someone notices.
+
 If the session has been open for more than an hour or so, that end-of-session
 pull is not optional. The owner may have written from another machine meanwhile.
 
@@ -295,7 +302,8 @@ the local git config, which is per-machine and never pushed. After cloning, run
    (`core.sshCommand`), so sessions without an ssh-agent can pull and push;
 2. activates the hooks: `git config core.hooksPath .githooks`;
 3. makes the hook and scripts executable;
-4. creates the ignored private area, `private/people/`, if absent.
+4. creates the ignored private area, `private/people/`, if absent;
+5. makes pulls merge rather than rebase: `git config pull.rebase false`.
 
 None of this is committed; it is set once per machine.
 
@@ -389,6 +397,38 @@ Create an influence note when the same person is cited in three or more notes, o
 when the owner would want an answer to "what else of theirs should I read". Below
 that threshold, a mention inside the relevant topic note is enough, and a
 `people/` folder full of one-off citations is worse than none.
+
+### Peer review
+
+Peer review runs in both directions and both use one shape: a paper note in
+`projects/`, made from `_templates/paper.md`, one per manuscript. A review round
+is an event, so it is a timeline entry; where the paper stands is state.
+
+- **Papers the owner submits** (`direction: submitted`). One note per paper,
+  linked to the project it comes from. When the paper is the whole project, its
+  project note is the paper note.
+- **Papers the owner reviews** (`direction: reviewing`). One note per
+  manuscript, named `review-<venue>-<short-slug>.md`. These are the owner's own
+  notes on the paper: their reading, their concerns, their opinion. The report
+  itself is the owner's judgement; the vault only keeps it in order.
+- **State above the line:** venue, manuscript ID, round, status, and what is due
+  when. Set `revisit:` to the next deadline, so the vault doctor raises it once
+  it passes.
+- **One timeline entry per step:** submission, decision, report received or
+  sent, rebuttal. Record the decision, the objections that mattered, what
+  changed, and what was disputed and why. The `## Main points` section above
+  the line tracks each objection across rounds: answered, conceded or open.
+- **Verbatim text goes to `raw/`**, one file per document: reports received,
+  reports written, rebuttals, editor letters. Name them
+  `raw/YYYY-MM-DD-<note-slug>-r<round>-<what>.md`, wrap them with the source
+  template (`origin: review`) and list them in the note's `sources:`. PDFs and
+  manuscripts stay in the folder named in `substrate:`; git is not a file store.
+- **`sensitivity: confidential`** until the paper is published, in both
+  directions. Unpublished work stays out of anything exported or shared.
+- **Register** each note under "Peer review" in `projects/index.md` and in the
+  root registry, tagged `peer-review`.
+- **Lift what recurs.** When the same objection, venue habit or reviewing habit
+  turns up a third time, it becomes a `topics/` note.
 
 ### Scope every update
 Never act on an instruction like "update the vault" without naming the files. An

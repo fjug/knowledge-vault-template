@@ -147,7 +147,7 @@ what it finds.
 | `inbox/` | Anything an assistant could not confidently file, waiting for you. |
 | `raw/` `archive/` | Immutable sources; superseded notes, kept but hidden from assistants. |
 | `private/` | Git-ignored. Third-party personal details that never leave your computer. |
-| `_templates/` | Note templates. Project and person notes keep current state above a `<!-- timeline -->` line and a dated, append-only record below it. |
+| `_templates/` | Note templates. Project and person notes keep current state above a `<!-- timeline -->` line and a dated, append-only record below it. `paper.md` tracks one manuscript through peer review, submitted or reviewed. |
 | `skills/` | `knowledge-vault` and `idea-lineage`. |
 | `bin/` | `setup-machine.sh`, `install-skills.sh`, `vault-doctor.sh`. |
 | `.githooks/` `.github/` | The health check on every push, on your computer and on GitHub, and weekly. |

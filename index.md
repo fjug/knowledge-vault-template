@@ -53,6 +53,7 @@ one over a near-synonym. The vault doctor flags any tag not listed.
 - `leadership` — running a group, mentoring, direction
 - `teaching` — courses, workshops and training material
 - `reading` — reading lists and what came out of them
+- `peer-review` — papers submitted and papers reviewed: rounds, reports, rebuttals
 
 ---
 

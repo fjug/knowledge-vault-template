@@ -8,3 +8,4 @@ field; write the others unless there is a reason not to.
 - [person.md](person.md) — a colleague or an influence; same two zones.
 - [decision.md](decision.md) — one decision, the options and what would reopen it.
 - [source.md](source.md) — an immutable source in `raw/`.
+- [paper.md](paper.md) — one manuscript in peer review, submitted or reviewed; rounds in the timeline.

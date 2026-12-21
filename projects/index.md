@@ -6,3 +6,11 @@ working folder that holds the evidence.
 
 ## Contents
 
+### Peer review
+
+Paper notes, one per manuscript, made from `_templates/paper.md`. See "Peer review" in `AGENTS.md`.
+
+#### Our papers
+
+#### Papers we review
+

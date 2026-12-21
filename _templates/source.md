@@ -3,10 +3,11 @@ type: source
 title: 
 description: 
 tags: []
-status: active
 sensitivity: internal
 created: 
-updated: 
+captured: 
+origin:               # conversation | email | paper | meeting | web | review
+url: 
 related: []
 ---
 
@@ -16,3 +17,7 @@ related: []
 
 Store the source as received. Never edit it afterwards; if it is wrong, write a
 note saying so and link it from here.
+
+---
+
+<!-- paste the source material below this line, unaltered -->
