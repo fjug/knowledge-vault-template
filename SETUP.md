@@ -86,6 +86,20 @@ Codex (`~/.agents/skills`) read, so both see the skills from now on, in any
 folder, and packages each skill as a ZIP in `dist/` for the apps that take an
 upload.
 
+Then offer the owner one more thing: a standing rule, so that every Claude Code
+session on this computer offers vault entries unprompted. If they agree, append
+this to `~/.claude/CLAUDE.md` (create it if missing, never replace what is there):
+
+```markdown
+# Offer vault entries
+When a decision is settled, a recipe works, a dead end is understood, or I say
+something lasting about a person, project or institution, follow "Offer entries
+unprompted" in `AGENTS.md` of my knowledge vault at `<vault path>`.
+```
+
+For the Claude apps, the owner can paste the same text into their personal
+preferences.
+
 ## 6. First commit (new vault only)
 
 ```bash

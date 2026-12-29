@@ -328,6 +328,19 @@ And a connector commit moves `main` ahead of any local clone elsewhere, so the m
 `git pull` before its next push. Prefer a local clone when one exists; use the
 connector when it is the only way in.
 
+### Offer entries unprompted
+
+The owner often does not think of the vault while working, so the agent does. When
+a decision is settled, a recipe works, a dead end is understood, or the owner says
+something lasting about a person, project or institution, apply the test of
+section 1. If it passes and a quick search shows the vault does not have it, end
+the reply with one line: the point in one sentence, the target note, "Save it?".
+
+Ask at natural pauses, never mid-task, and group several points into one
+question. After a no, or no answer, do not raise that point again. If nothing
+qualifies, say nothing. Write only after a yes. Subagents and scheduled runs
+do not ask, unless that is their job.
+
 ### Deposit continuously, not at the end
 
 When a project settles a concept, a working recipe, or a dead end, lift that one
